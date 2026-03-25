@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management - AquaGuard Service</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="employees">
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i> AquaGuard Service
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html" onclick="if(!checkAuth()) return false; window.location.href='products.html'">Products</a></li>
+                <li><a href="login.html" onclick="if(!checkAuth()) return false; window.location.href='employee.html'">Employees</a></li>
+                <li><a href="login.html" onclick="if(!checkAuth()) return false; window.location.href='invoice.html'">Invoices</a></li>
+                <li><a href="complaint.html">Complaints</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section class="container" style="padding: 80px 0;">
+        <h2 class="section-title text-center">Manage Employees</h2>
+        <form id="employeeForm">
+            <div class="form-group">
+                <label for="empname">Name *</label>
+                <input type="text" id="empname" required>
+            </div>
+            <div class="form-group">
+                <label for="emplocation">Location *</label>
+                <input type="text" id="emplocation" required>
+            </div>
+            <div class="form-group">
+                <label for="empemail">Email</label>
+                <input type="email" id="empemail">
+            </div>
+            <div class="form-group">
+                <label for="empphone">Phone</label>
+                <input type="tel" id="empphone">
+            </div>
+            <div class="form-group">
+                <label for="emprole">Role *</label>
+                <select id="emprole" required>
+                    <option value="">Select</option>
+                    <option value="Technician">Technician</option>
+                    <option value="Supervisor">Supervisor</option>
+                    <option value="Manager">Manager</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="empstatus">Status *</label>
+                <select id="empstatus" required>
+                    <option value="">Select</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="empsalary">Salary (₹/month)</label>
+                <input type="number" id="empsalary" min="0" step="1000">
+            </div>
+            <div style="margin-bottom: 1rem;display:flex;gap:0.5rem;align-items:center;">
+                <button type="button" onclick="exportEmployees()" style="background:#28a745;color:white;padding:0.5rem 1rem;border:none;border-radius:4px;cursor:pointer;">Export CSV (Excel)</button>
+                <button type="button" onclick="exportEmployeesWithAttendance()" style="background:#0d6efd;color:white;padding:0.5rem 1rem;border:none;border-radius:4px;cursor:pointer;">Export CSV + Attendance (30 days)</button>
+            </div>
+            <button type="submit">Add Employee</button>
+        </form>
+
+        <h3 class="section-title" style="margin-top: 4rem;">Employees List</h3>
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <ul id="employeeList" style="list-style:none;padding:0;flex:1;"></ul>
+            <div id="employeeMapPanel" style="width:360px;min-height:200px;border:1px solid #eee;padding:0.5rem;border-radius:6px;background:#fff">
+                <h4 style="margin-top:0;margin-bottom:0.5rem">Map / Location</h4>
+                <div id="employeeMap" style="width:100%;height:220px;background:#f8f9fa;display:flex;align-items:center;justify-content:center;color:#666">Select an employee and click "View on Map"</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <h3>AquaGuard Service Portal</h3>
+            <p>&copy; 2024. Contact: +91 90904 74604 | Anugul Market</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        checkAuth();
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('employeeForm').addEventListener('submit', e => {
+                e.preventDefault();
+                addEmployee();
+            });
+            updateFormMode();
+            loadEmployees();
+        });
+    </script>
+</body>
+</html>

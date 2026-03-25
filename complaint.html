@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Registration - AquaGuard Service</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i> AquaGuard Service
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="complaint.html">Complaints</a></li>
+                <li><a href="employee.html">Employees</a></li>
+                <li><a href="invoice.html">Invoices</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section class="container" style="padding: 80px 0;">
+        <h2 class="section-title text-center">Register New Complaint</h2>
+        <form id="complaintForm">
+            <div class="form-group">
+                <label for="name">Customer Name *</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="mobile">Mobile Number *</label>
+                <input type="tel" id="mobile" required>
+            </div>
+            <div class="form-group">
+                <label for="problem">Problem Description *</label>
+                <textarea id="problem" rows="5" required placeholder="Describe the issue with your Aquaguard purifier..."></textarea>
+            </div>
+            <button type="submit">Submit Complaint</button>
+        </form>
+
+        <h3 class="section-title mt-5" style="margin-top: 4rem;">Recent Complaints</h3>
+        <ul id="complaintList"></ul>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <h3>AquaGuard Service Portal</h3>
+            <p>&copy; 2024 AquaGuard. All rights reserved. | Contact: +91 90904 74604 | Anugul Market | service@aquaguard.com</p>
+            <div class="social-links">
+                <a href="https://wa.me/919090474604?text=Hello%20AquaGuard" target="_blank" rel="noreferrer"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-phone"></i></a>
+                <a href="#"><i class="fab fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize complaint page: submissions allowed for all, listing visible to admins only
+        document.addEventListener('DOMContentLoaded', () => {
+            updateComplaintNotification();
+            const listEl = document.getElementById('complaintList');
+
+            if (typeof isAdmin === 'function' && isAdmin()) {
+                // admin: load full complaints list
+                loadComplaints();
+            } else {
+                // non-admin: inform that complaints are private
+                if (listEl) listEl.innerHTML = '<li>Complaints are private. Submitted complaints are accessible to admin only.</li>';
+            }
+
+            document.getElementById('complaintForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addComplaint();
+                this.reset();
+                updateComplaintNotification();
+                // after submit, show appropriate message
+                if (typeof isAdmin === 'function' && isAdmin()) {
+                    loadComplaints();
+                } else {
+                    if (listEl) listEl.innerHTML = '<li>Thank you. Your complaint has been submitted and will be reviewed by our team.</li>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
